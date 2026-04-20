@@ -6,6 +6,7 @@ import {
   ScrollRestoration,
 } from "@remix-run/react";
 import type { LinksFunction } from "@remix-run/node";
+import { Analytics } from "@vercel/analytics/remix";
 import { colors, fonts } from "~/packages/shared/theme";
 
 export const links: LinksFunction = () => [
@@ -92,6 +93,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <main style={{ minHeight: "100vh" }}>{children}</main>
         <ScrollRestoration />
         <Scripts />
+        <Analytics />
       </body>
     </html>
   );
